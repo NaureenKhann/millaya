@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@100;200;300;400;500&display=swap');
+
+/* ============================================
+   LUXURY COLOR PALETTE
+   ============================================ */
+:root {
+  --obsidian: #050505;
+  --charcoal: #12100D;
+  --dark-bronze: #2A1D14;
+  --luxury-gold: #B88A4A;
+  --antique-gold: #C9A063;
+  --champagne-gold: #E3C18A;
+  --highlight-gold: #F2D2A2;
+  --ivory: #F6E8D0;
+
+  /* Gradients */
+  --gold-gradient: linear-gradient(135deg, #B88A4A 0%, #C9A063 30%, #E3C18A 60%, #F2D2A2 100%);
+  --gold-gradient-subtle: linear-gradient(135deg, #B88A4A 0%, #E3C18A 100%);
+  --dark-gradient: linear-gradient(180deg, #050505 0%, #12100D 50%, #2A1D14 100%);
+  --glass-bg: rgba(18, 16, 13, 0.7);
+  --glass-border: rgba(184, 138, 74, 0.2);
+  --glass-border-bright: rgba(227, 193, 138, 0.4);
+
+  /* Typography */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ============================================
+   CUSTOM CURSOR — canvas thread trail
+   Canvas element is rendered by CustomCursor.tsx
+   We hide the system cursor on desktop only.
+   ============================================ */
+@media (min-width: 769px) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--luxury-gold);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--champagne-gold);
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.text-gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-ui { font-family: var(--font-ui); }
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background: rgba(184, 138, 74, 0.3);
+  color: var(--ivory);
+}
+
+/* ============================================
+   LUXURY DIVIDER
+   ============================================ */
+.luxury-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.luxury-divider::before,
+.luxury-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--luxury-gold), transparent);
+}
+
+.luxury-divider-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--champagne-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   GLASSMORPHISM CARD
+   ============================================ */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 2px;
+  transition:
+    border-color 0.45s ease,
+    box-shadow   0.45s ease,
+    transform    0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+/* Gold top-edge reveal on hover */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(227, 193, 138, 0.55);
+  box-shadow:
+    0 0  0   1px rgba(184, 138, 74, 0.15),
+    0 0 30px     rgba(184, 138, 74, 0.12),
+    0 25px 60px  rgba(0, 0, 0, 0.6);
+  transform: translateY(-6px);
+}
+
+.glass-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: transparent;
+  border: 1px solid var(--luxury-gold);
+  color: var(--champagne-gold);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    color      0.45s ease,
+    transform  0.3s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-gradient);
+  transform: translateX(-101%);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.btn-luxury:hover::before {
+  transform: translateX(0);
+}
+
+.btn-luxury:hover {
+  color: var(--obsidian);
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(184, 138, 74, 0.45);
+}
+
+.btn-luxury span,
+.btn-luxury > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gold filled button */
+.btn-luxury-filled {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: var(--gold-gradient);
+  border: 1px solid transparent;
+  color: var(--obsidian);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.4s ease,
+    transform  0.3s ease;
+}
+
+.btn-luxury-filled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-luxury-filled:hover::before {
+  transform: translateX(0);
+}
+
+.btn-luxury-filled:hover {
+  box-shadow:
+    0 0 25px rgba(227, 193, 138, 0.6),
+    0 8px 30px rgba(184, 138, 74, 0.5);
+  transform: translateY(-4px);
+}
+
+.btn-luxury-filled span,
+.btn-luxury-filled > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+.section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 138, 74, 0.4); }
+  50% { box-shadow: 0 0 0 20px rgba(184, 138, 74, 0); }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes particleFade {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-60px) scale(1); }
+}
+
+/* ============================================
+   REVEAL ANIMATIONS (Intersection Observer)
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ============================================
+   NOISE TEXTURE OVERLAY
+   ============================================ */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  * { cursor: auto !important; }
+}

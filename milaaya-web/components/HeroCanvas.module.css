@@ -1,0 +1,620 @@
+/* ============================================
+   HERO CANVAS MODULE CSS
+   ============================================ */
+
+/* The tall scroll container — height controls how long user scrolls */
+.container {
+  position: relative;
+  height: 600vh; /* 6x viewport = scroll through all 203 frames */
+  width: 100%;
+}
+
+/* Sticky wrapper that stays in viewport */
+.sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* The canvas itself */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Dark gradient overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(5, 5, 5, 0.55) 0%,
+      rgba(5, 5, 5, 0.1) 30%,
+      rgba(5, 5, 5, 0.1) 60%,
+      rgba(5, 5, 5, 0.7) 100%
+    );
+  pointer-events: none;
+}
+
+/* ============================================
+   LOADING SCREEN — EXTRAVAGANT ATELIER REVEAL
+   ============================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.loaderBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(184, 138, 74, 0.12) 0%, rgba(5, 5, 5, 0) 75%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.loaderTopLine {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 5;
+  opacity: 0.85;
+}
+
+.loaderBottomLine {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 5;
+  opacity: 0.85;
+}
+
+.loaderTopDash {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--luxury-gold), transparent);
+}
+
+.loaderTopText {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: var(--champagne-gold);
+}
+
+.loaderBrandWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 5;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.loaderLetters {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.loaderLetter {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  animation: revealLetter 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes revealLetter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.loaderTagline {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: rgba(246, 232, 208, 0.5);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.6s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.loaderOrnamentWrap {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  margin: 2.5rem 0;
+  z-index: 5;
+}
+
+.loaderOrnament {
+  width: 100%;
+  height: 100%;
+  animation: rotateSlow 25s linear infinite;
+}
+
+.outerRing {
+  stroke: var(--antique-gold);
+  stroke-width: 1px;
+  fill: none;
+  stroke-dasharray: 553;
+  stroke-dashoffset: 553;
+  animation: drawRing 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.innerRing {
+  stroke: var(--luxury-gold);
+  stroke-width: 1px;
+  fill: none;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  animation: drawRing 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+@keyframes drawRing {
+  to { stroke-dashoffset: 0; }
+}
+
+.crossLine {
+  stroke: var(--antique-gold);
+  stroke-width: 1px;
+  opacity: 0;
+  transform-origin: center;
+  animation: drawLineAnim 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+}
+
+@keyframes drawLineAnim {
+  to { opacity: 0.55; }
+}
+
+.centerDiamond {
+  stroke: var(--champagne-gold);
+  stroke-width: 1.2px;
+  fill: rgba(184, 138, 74, 0.08);
+  opacity: 0;
+  transform-origin: center;
+  animation: drawLineAnim 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+}
+
+.loaderProgressWrap {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 5;
+  margin-top: 1rem;
+}
+
+.loaderProgressTrack {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(184, 138, 74, 0.12);
+  border-radius: 1px;
+  overflow: visible;
+}
+
+.loaderProgressFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 10px rgba(227, 193, 138, 0.6);
+  transition: width 0.15s ease-out;
+}
+
+.loaderProgressHead {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 10px #fff,
+    0 0 20px var(--highlight-gold);
+  transition: left 0.15s ease-out;
+}
+
+.loaderProgressLabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.loaderProgressText {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: rgba(201, 160, 99, 0.6);
+}
+
+.loaderProgressNum {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--champagne-gold);
+  letter-spacing: 0.05em;
+}
+
+.loaderBottomDots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loaderBottomDot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--luxury-gold);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: dotPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.2;
+    background-color: var(--luxury-gold);
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.95;
+    background-color: var(--highlight-gold);
+    box-shadow: 0 0 6px var(--highlight-gold);
+  }
+}
+
+.curtainLeft {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: #050505;
+  z-index: 2;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.curtainRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  background: #050505;
+  z-index: 2;
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform 0.9s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* Exit transitions */
+.loaderExit .curtainLeft {
+  transform: scaleX(0);
+}
+
+.loaderExit .curtainRight {
+  transform: scaleX(0);
+}
+
+.loaderExit .loaderBg,
+.loaderExit .loaderTopLine,
+.loaderExit .loaderBottomLine,
+.loaderExit .loaderBrandWrap,
+.loaderExit .loaderOrnamentWrap,
+.loaderExit .loaderProgressWrap {
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.topBar {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 10;
+}
+
+.topBarDivider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 160, 99, 0.5));
+}
+
+.topBarDivider:last-child {
+  background: linear-gradient(270deg, transparent, rgba(201, 160, 99, 0.5));
+}
+
+.topBarText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: rgba(201, 160, 99, 0.8);
+  text-transform: uppercase;
+}
+
+/* ============================================
+   CENTER HERO TEXT
+   ============================================ */
+.centerText {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  transition: opacity 0.6s ease;
+  min-width: 600px;
+}
+
+.preTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.preTitleLine {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 160, 99, 0.6));
+}
+
+.preTitleLine:last-child {
+  background: linear-gradient(270deg, transparent, rgba(201, 160, 99, 0.6));
+}
+
+.preTitleLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  color: rgba(201, 160, 99, 0.75);
+  text-transform: uppercase;
+}
+
+.mainTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1;
+}
+
+.titleLine {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #F6E8D0;
+  display: block;
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.titleGold {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: block;
+  background: linear-gradient(135deg, #B88A4A 0%, #C9A063 30%, #E3C18A 60%, #F2D2A2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+  text-shadow: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(242, 210, 162, 0.7);
+  letter-spacing: 0.1em;
+  margin-top: 1.5rem;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(184, 138, 74, 0.15);
+  z-index: 20;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #B88A4A, #E3C18A, #F2D2A2);
+  transition: width 0.05s ease;
+  box-shadow: 0 0 10px rgba(227, 193, 138, 0.5);
+}
+
+/* ============================================
+   SCROLL HINT
+   ============================================ */
+.scrollHint {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 20;
+  animation: fadeInUp 1s ease 1s both;
+}
+
+.scrollMouse {
+  width: 24px;
+  height: 38px;
+  border: 1px solid rgba(201, 160, 99, 0.5);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scrollDot {
+  width: 4px;
+  height: 8px;
+  background: var(--champagne-gold, #E3C18A);
+  border-radius: 2px;
+  animation: scrollBounce 1.5s ease infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.3; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scrollText {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.35em;
+  color: rgba(201, 160, 99, 0.6);
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   FRAME COUNTER
+   ============================================ */
+.frameCounter {
+  position: absolute;
+  bottom: 20px;
+  right: 60px;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  z-index: 20;
+}
+
+.frameNum {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: rgba(201, 160, 99, 0.8);
+  font-weight: 600;
+}
+
+.frameSep {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  color: rgba(201, 160, 99, 0.4);
+}
+
+.frameTotal {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  color: rgba(201, 160, 99, 0.4);
+  font-weight: 200;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .centerText {
+    min-width: unset;
+    width: 90%;
+    bottom: 20%;
+  }
+
+  .titleGold {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+
+  .titleLine {
+    font-size: clamp(1.2rem, 5vw, 2.5rem);
+  }
+
+  .frameCounter {
+    right: 20px;
+    bottom: 15px;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+
+  .topBar {
+    top: 80px;
+  }
+}
